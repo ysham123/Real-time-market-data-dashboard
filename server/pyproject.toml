@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marketdash"
+version = "0.1.0"
+description = "Real-time market data dashboard server on top of itchlob"
+requires-python = ">=3.10"
+dependencies = [
+    "itchlob>=0.2",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["marketdash*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
