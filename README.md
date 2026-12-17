@@ -1,13 +1,35 @@
-# market data dashboard
+<p align="center">
+  <img src=".github/assets/banner.svg" alt="Market Data Dashboard — Real-time L2/L3 order-book terminal over itch-lob" width="100%" />
+</p>
 
-Real-time market data dashboard on top of `itch-lob` (NASDAQ
-TotalView-ITCH 5.0 feed handler + L3 order book): a Python service
-generates a live, spec-conformant ITCH 5.0 byte stream, consumes it
-through itchlob's parser into itchlob's L3 order book, and serves
-conflated book snapshots over WebSocket to a React terminal UI — L2
-ladder, time & sales, mid-price and cumulative depth charts.
+<p align="center">
+  <img src="https://img.shields.io/badge/Frontend-React_%2B_TypeScript-0F172A?style=flat-square&logo=react&logoColor=06B6D4" alt="React + TypeScript" />
+  <img src="https://img.shields.io/badge/Server-FastAPI_WebSocket-0F172A?style=flat-square&logo=fastapi&logoColor=10B981" alt="FastAPI" />
+  <a href="https://github.com/ysham123/itchlob"><img src="https://img.shields.io/badge/Engine-itch--lob_(ITCH_5.0)-0F172A?style=flat-square" alt="itch-lob" /></a>
+</p>
 
-![dashboard](docs/dashboard.png)
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#simulator">Simulator</a> ·
+  <a href="#design-notes">Design notes</a> ·
+  <a href="https://github.com/ysham123/itchlob">itch-lob Engine</a>
+</p>
+
+---
+
+Real-time market data dashboard built on top of [`itch-lob`](https://github.com/ysham123/itchlob) (NASDAQ TotalView-ITCH 5.0 feed handler + L3 order book): a Python service generates a live, spec-conformant ITCH 5.0 byte stream, consumes it through `itchlob`'s parser into its L3 order book, and serves conflated book snapshots over WebSocket to a custom React terminal UI — L2 ladder, time & sales, mid-price, and cumulative depth charts.
+
+<p align="center">
+  <img src="docs/dashboard.png" width="900" alt="Real-time market data dashboard showing L2 ladder, time & sales, and depth charts" />
+</p>
+
+```mermaid
+flowchart LR
+    SIM["sim.py<br/>ITCH 5.0 byte frames"] --> PARSE["itchlob.itch_parser<br/>+ L3 OrderBook"]
+    PARSE --> STATE["state.py<br/>10 Hz conflated snapshots"]
+    STATE -->|"FastAPI /ws"| UI["React + TypeScript Terminal<br/>Ladder · Tape · Price · Depth"]
+```
 
 ```
 server/marketdash/      Python service
